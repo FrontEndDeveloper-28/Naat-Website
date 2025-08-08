@@ -1,0 +1,53 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naat Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <i class="fa-solid fa-star logo"></i>
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">SPECIFICATIONS</a></li>
+                <li><a href="#">PRODUCTS</a></li>
+                <li><a href="#">CONNECT</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <div class="left-col">
+                <h1>THE<br>REAL<br>SOUND</h1>
+            </div>
+            <div class="right-col">
+                <p>Click Here To Listen</p>
+                <i class="fa-solid fa-circle-play fa-5x" id="icon" style="font-size: 40px; margin-right: 90px; cursor: pointer;"></i> 
+            </div>
+        </div>
+        <audio id="mynaat">
+            <source src="./ho-karam-sarkar-ab-to.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <script>
+        var myNaat = document.getElementById("mynaat");
+        var icon = document.getElementById("icon");
+
+        icon.addEventListener("click", function() {
+            if (myNaat.paused) {
+                myNaat.play();
+                icon.classList.remove("fa-circle-play");
+                icon.classList.add("fa-circle-pause");
+            } else {
+                myNaat.pause();
+                icon.classList.remove("fa-circle-pause");
+                icon.classList.add("fa-circle-play");
+            }
+        });
+    </script>
+</body>
+</html> 
